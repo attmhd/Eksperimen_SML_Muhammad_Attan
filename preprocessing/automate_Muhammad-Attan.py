@@ -65,9 +65,7 @@ def preprocess_data(file_path, target_column):
     y = df[target_column]
 
     X = scale_features(X)
-
     X = encode_categorical_features(X)
-
 
     processed_data = pd.concat([X, y], axis=1)
 
