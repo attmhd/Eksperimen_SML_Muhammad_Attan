@@ -60,7 +60,6 @@ def preprocess_data(file_path, target_column):
     if 'BMI' in df.columns:
         df['BMI_Category'] = df['BMI'].apply(bin_bmi)
         
-
     X = df.drop(columns=[target_column,'BMI'])
     y = df[target_column]
 
