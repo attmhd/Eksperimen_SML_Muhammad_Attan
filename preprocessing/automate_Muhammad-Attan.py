@@ -69,23 +69,19 @@ def preprocess_data(file_path, target_column):
 
     processed_data = pd.concat([X, y], axis=1)
 
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=42, stratify=y
-    )
-
-    return processed_data, X_train, X_test, y_train, y_test
+    return processed_data
 
 def save_processed_data(df, output_path):
     parent_dir = os.path.dirname(output_path)
     if parent_dir and not os.path.exists(parent_dir):
         os.makedirs(parent_dir)
     df.to_csv(output_path, index=False)
-    print(f"✅ Processed data saved to: {output_path}")
+    print(f"Processed data saved to: {output_path}")
 
 if __name__ == "__main__":
     file_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../diabetes_dataset_raw.csv'))
     output_path = os.path.abspath(os.path.join(os.path.dirname(__file__), 'diabetes_dataset_processing.csv'))
     target_column = 'Outcome'
 
-    processed_data, X_train, X_test, y_train, y_test = preprocess_data(file_path, target_column)
+    processed_data = preprocess_data(file_path, target_column)
     save_processed_data(processed_data, output_path)
